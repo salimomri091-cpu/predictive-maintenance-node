@@ -58,3 +58,8 @@ server/.env
 .venv-multisensor/
 __pycache__/
 *.log
+
+# STM32 build outputs
+**/Debug/
+**/Release/
+**/build-check/

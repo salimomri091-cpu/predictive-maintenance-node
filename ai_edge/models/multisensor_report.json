@@ -1,0 +1,191 @@
+{
+  "data": "synthetic; held-out speeds in test",
+  "models": {
+    "ms_env": {
+      "features": [
+        "rms_g",
+        "variance_g2",
+        "peak_g",
+        "excess_kurtosis",
+        "dominant_hz",
+        "energy_g2",
+        "frequency_ratio",
+        "temperature_c",
+        "humidity_pct"
+      ],
+      "train_rows": 2160,
+      "test_rows": 1080,
+      "accuracy": 0.9787037037037037,
+      "confusion_matrix": [
+        [
+          116,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          115,
+          5,
+          0
+        ],
+        [
+          2,
+          12,
+          106,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          720
+        ]
+      ],
+      "classification": {
+        "HEALTHY": {
+          "precision": 0.9830508474576272,
+          "recall": 0.9666666666666667,
+          "f1-score": 0.9747899159663865,
+          "support": 120.0
+        },
+        "MISALIGNMENT": {
+          "precision": 0.8778625954198473,
+          "recall": 0.9583333333333334,
+          "f1-score": 0.9163346613545816,
+          "support": 120.0
+        },
+        "UNBALANCE": {
+          "precision": 0.954954954954955,
+          "recall": 0.8833333333333333,
+          "f1-score": 0.9177489177489178,
+          "support": 120.0
+        },
+        "PROCESS_ALERT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 720.0
+        },
+        "accuracy": 0.9787037037037037,
+        "macro avg": {
+          "precision": 0.9539670994581073,
+          "recall": 0.9520833333333334,
+          "f1-score": 0.9522183737674714,
+          "support": 1080.0
+        },
+        "weighted avg": {
+          "precision": 0.9795409330924921,
+          "recall": 0.9787037037037037,
+          "f1-score": 0.9787637216744317,
+          "support": 1080.0
+        }
+      },
+      "importance": {
+        "rms_g": 0.07271105000369465,
+        "variance_g2": 0.15287264969407907,
+        "peak_g": 0.04352256107300984,
+        "excess_kurtosis": 0.09323271522752503,
+        "dominant_hz": 0.040118744291755895,
+        "energy_g2": 0.055563024346722896,
+        "frequency_ratio": 0.1274911879182525,
+        "temperature_c": 0.20503736083772717,
+        "humidity_pct": 0.20945070660723283
+      }
+    },
+    "ms_full": {
+      "features": [
+        "rms_g",
+        "variance_g2",
+        "peak_g",
+        "excess_kurtosis",
+        "dominant_hz",
+        "energy_g2",
+        "frequency_ratio",
+        "temperature_c",
+        "humidity_pct",
+        "distance_cm"
+      ],
+      "train_rows": 2880,
+      "test_rows": 1440,
+      "accuracy": 0.9840277777777777,
+      "confusion_matrix": [
+        [
+          115,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          116,
+          4,
+          0
+        ],
+        [
+          2,
+          8,
+          110,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          1076
+        ]
+      ],
+      "classification": {
+        "HEALTHY": {
+          "precision": 0.9829059829059829,
+          "recall": 0.9583333333333334,
+          "f1-score": 0.9704641350210971,
+          "support": 120.0
+        },
+        "MISALIGNMENT": {
+          "precision": 0.8721804511278195,
+          "recall": 0.9666666666666667,
+          "f1-score": 0.9169960474308301,
+          "support": 120.0
+        },
+        "UNBALANCE": {
+          "precision": 0.9649122807017544,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.9401709401709402,
+          "support": 120.0
+        },
+        "PROCESS_ALERT": {
+          "precision": 1.0,
+          "recall": 0.9962962962962963,
+          "f1-score": 0.9981447124304267,
+          "support": 1080.0
+        },
+        "accuracy": 0.9840277777777777,
+        "macro avg": {
+          "precision": 0.9549996786838891,
+          "recall": 0.9594907407407408,
+          "f1-score": 0.9564439587633236,
+          "support": 1440.0
+        },
+        "weighted avg": {
+          "precision": 0.9849998928946297,
+          "recall": 0.9840277777777777,
+          "f1-score": 0.984244461208059,
+          "support": 1440.0
+        }
+      },
+      "importance": {
+        "rms_g": 0.08378656952054221,
+        "variance_g2": 0.14414479867936844,
+        "peak_g": 0.048509780902903005,
+        "excess_kurtosis": 0.07702180340826946,
+        "dominant_hz": 0.055377901628286125,
+        "energy_g2": 0.07780164885277936,
+        "frequency_ratio": 0.13633106207928467,
+        "temperature_c": 0.11009508603968436,
+        "humidity_pct": 0.13659865986601039,
+        "distance_cm": 0.13033268902287196
+      }
+    }
+  }
+}
