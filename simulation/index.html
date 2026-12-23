@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edge AI · Laboratoire de simulation</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#090e19;--card:#111b2b;--line:#263449;--text:#e8f1fc;--muted:#94a7bf;--cyan:#53d9ed;--green:#52e3a5;--amber:#ffbf69;--purple:#b599ff}
+body{margin:0;background:radial-gradient(ellipse at 5% 0%,#172941 0%,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);background:#0b1321cc} .top,.wrap{max-width:1440px;margin:auto;padding:0 32px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}.logo{width:38px;height:38px;border:1px solid #39778a;background:#153543;border-radius:11px;display:grid;place-items:center}
+.pill{border:1px solid #29594b;color:var(--green);background:#123328;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:650;letter-spacing:.06em}.dot{display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%;margin-right:7px;box-shadow:0 0 10px currentColor}
+.wrap{padding-top:26px;padding-bottom:40px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}h1{font-size:clamp(27px,4vw,44px);line-height:1.15;letter-spacing:-.045em;margin:6px 0}h2{font-size:17px;margin:0;font-weight:650}p{margin:0}.muted{color:var(--muted)}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.card{background:linear-gradient(145deg,#152135,#101927);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;box-shadow:0 8px 24px #0002}
+.controls{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding:15px 20px}.control{display:grid;gap:5px}.control label,.small{font-size:12px;color:var(--muted)}select,button{font:inherit;color:var(--text);border:1px solid #344760;background:#17263a;border-radius:9px;padding:9px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--cyan)}button.primary{background:#194253;border-color:#30788d;color:#b7f5ff}.spacer{flex:1}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.metric{padding:17px 19px}.metric .value{font-size:clamp(23px,3vw,36px);font-weight:700;letter-spacing:-.045em;line-height:1.25;margin:7px 0 2px}.metric .label{font-size:13px;color:var(--muted)}.metric .unit{font-size:15px;letter-spacing:0;color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-bottom:16px}.head{display:flex;align-items:start;justify-content:space-between;gap:10px;margin-bottom:14px}.tag{font-size:11px;border:1px solid #315369;color:var(--cyan);padding:3px 8px;border-radius:6px;white-space:nowrap}
+canvas{display:block;width:100%;height:230px}.chartfoot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:5px}
+.prob{margin:18px 0}.probline{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:7px}.track{height:9px;border-radius:20px;background:#223146;overflow:hidden}.fill{height:100%;border-radius:20px;transition:width .4s}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.key{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.lower{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}.features{display:grid;grid-template-columns:1fr auto;gap:0;margin-top:12px;font-size:13px}.features div{border-bottom:1px solid #253247;padding:8px 0}.features .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--cyan)}.foot{margin-top:16px;font-size:12px;color:var(--muted)}.match{color:var(--green)}.mismatch{color:var(--amber)}
+table{border-collapse:separate;border-spacing:4px;width:100%;font-size:12px;text-align:center}td,th{padding:8px 3px;border-radius:6px}th{color:var(--muted);font-weight:500}.cell{background:#1d3044;font-size:16px;font-weight:600}.diag{background:#174539;color:var(--green)}
+@media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.grid,.lower{grid-template-columns:1fr}.top,.wrap{padding-left:16px;padding-right:16px}.intro{align-items:start;flex-direction:column}}@media(max-width:450px){.card{padding:13px}.top .muted{display:none}.metric .value{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><span class="logo"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M1 15h5l3-8 5 16 5-19 3 11h5" stroke="#53d9ed" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></span> EDGE AI <span class="muted">/ Lab</span></div><span id="live" class="pill"><i class="dot"></i>EN DIRECT</span></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow">Maintenance prédictive</div><h1>Laboratoire de simulation</h1><p class="muted">Analyse des vibrations · Random Forest embarqué</p></div><span class="tag">STM32L476RGTx · simulation PC</span></div>
+<section class="card controls">
+<div class="control"><label for="mode">Scénario injecté</label><select id="mode"><option value="auto">Cycle automatique</option><option value="HEALTHY">Normal</option><option value="MISALIGNMENT">Désalignement</option><option value="UNBALANCE">Balourd</option></select></div>
+<div class="control"><label for="speed">Vitesse de rotation</label><select id="speed"><option>15</option><option>20</option><option selected>25</option><option>30</option><option>35</option><option>40</option></select></div>
+<div class="spacer"></div><button id="reset">Réinitialiser</button><button class="primary" id="pause">Ⅱ Pause</button>
+</section>
+<section class="metrics">
+<div class="card metric"><div class="label">Diagnostic du modèle</div><div class="value" id="prediction">—</div><div class="small" id="truth">En attente</div></div>
+<div class="card metric"><div class="label">Score du modèle</div><div class="value" id="score">—</div><div class="small">Probabilité moyenne des arbres</div></div>
+<div class="card metric"><div class="label">Vibration RMS</div><div class="value" id="rms">—</div><div class="small">Accélération efficace</div></div>
+<div class="card metric"><div class="label">Accord avec le scénario</div><div class="value" id="accuracy">—</div><div class="small" id="total">0 fenêtre évaluée</div></div>
+</section>
+<section class="grid">
+<div class="card"><div class="head"><div><h2>Signal vibratoire</h2><p class="small">Dernière fenêtre · 1 seconde</p></div><span class="tag">ACC / g</span></div><canvas id="wave"></canvas><div class="chartfoot"><span>0 s</span><span>Temps</span><span>1 s</span></div></div>
+<div class="card"><div class="head"><div><h2>Probabilités par classe</h2><p class="small">Sortie réelle de la forêt exportée</p></div></div><div id="probs"></div></div>
+</section>
+<section class="lower">
+<div class="card"><div class="head"><div><h2>Historique des prédictions</h2><p class="small">Score de la classe retenue · dernières fenêtres</p></div><span class="tag">0–100 %</span></div><canvas id="trend"></canvas><div class="legend"><span><i class="key" style="background:#52e3a5"></i>Normal</span><span><i class="key" style="background:#ffbf69"></i>Désalignement</span><span><i class="key" style="background:#b599ff"></i>Balourd</span></div></div>
+<div class="card"><div class="head"><div><h2>Validation cumulée</h2><p class="small">Lignes réelles · colonnes prédites</p></div></div><div id="matrix"></div><div class="features" id="features"></div></div>
+</section>
+<p class="foot">Signaux synthétiques. Le calcul utilise les arbres du fichier rf_model.h destiné au STM32. Cette simulation vérifie l’inférence sur PC et ne mesure pas les performances sur la carte.</p>
+</main>
+<script>
+const labels=['HEALTHY','MISALIGNMENT','UNBALANCE'], names=['Normal','Désalignement','Balourd'], colors=['#52e3a5','#ffbf69','#b599ff'];
+const $=id=>document.getElementById(id);let state=null;
+async function control(obj){try{let r=await fetch('/api/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)});if(!r.ok)throw Error();await refresh()}catch(e){$('live').textContent='Connexion interrompue'}}
+$('mode').onchange=e=>control({mode:e.target.value});$('speed').onchange=e=>control({speed:Number(e.target.value)});
+$('pause').onclick=()=>control({running:!state?.settings.running});$('reset').onclick=()=>control({reset:true});
+function canvas(id){let el=$(id),d=window.devicePixelRatio||1,w=el.clientWidth,h=el.clientHeight;el.width=w*d;el.height=h*d;let ctx=el.getContext('2d');ctx.scale(d,d);return [ctx,w,h]}
+function grid(ctx,w,h,min,max,fmt){ctx.font='11px Segoe UI';ctx.textAlign='left';for(let i=0;i<=4;i++){let y=12+(h-30)*i/4;ctx.strokeStyle='#26364b';ctx.beginPath();ctx.moveTo(42,y);ctx.lineTo(w-5,y);ctx.stroke();ctx.fillStyle='#8da2ba';ctx.fillText(fmt(max-(max-min)*i/4),0,y+4)}}
+function lineChart(id,values,min,max,color,fmt){let [ctx,w,h]=canvas(id);grid(ctx,w,h,min,max,fmt);if(values.length<2)return;let X=i=>42+(w-49)*i/(values.length-1),Y=v=>12+(h-30)*(max-v)/(max-min);ctx.beginPath();values.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.lineTo(X(values.length-1),h-18);ctx.lineTo(42,h-18);ctx.closePath();let g=ctx.createLinearGradient(0,12,0,h);g.addColorStop(0,color+'45');g.addColorStop(1,color+'00');ctx.fillStyle=g;ctx.fill();ctx.beginPath();values.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.stroke()}
+function render(s){state=s;let h=s.history, r=h[h.length-1];$('live').innerHTML='<i class="dot"></i>'+(s.settings.running?'EN DIRECT':'EN PAUSE');$('pause').textContent=s.settings.running?'Ⅱ Pause':'▶ Reprendre';$('mode').value=s.settings.mode;$('speed').value=s.settings.speed;
+let total=s.counts.flat().reduce((a,b)=>a+b,0), correct=s.counts.reduce((a,row,i)=>a+row[i],0);
+$('accuracy').textContent=total?(100*correct/total).toFixed(1)+' %':'—';$('total').textContent=total+' fenêtre(s) évaluée(s)';
+$('matrix').innerHTML='<table><tr><th>Réel / IA</th>'+['N','D','B'].map(n=>'<th>'+n+'</th>').join('')+'</tr>'+s.counts.map((row,i)=>'<tr><th>'+['Normal','Désalign.','Balourd'][i]+'</th>'+row.map((v,j)=>'<td class="cell '+(i===j?'diag':'')+'">'+v+'</td>').join('')+'</tr>').join('')+'</table>';
+if(!r)return;let i=labels.indexOf(r.prediction);$('prediction').textContent=names[i];$('prediction').style.color=colors[i];$('truth').textContent='Scénario : '+names[labels.indexOf(r.truth)]+(r.truth===r.prediction?' · accord':' · écart');$('truth').className='small '+(r.truth===r.prediction?'match':'mismatch');
+$('score').textContent=(r.probabilities[i]*100).toFixed(1)+' %';$('rms').innerHTML=(r.features.RMS*1000).toFixed(0)+' <span class="unit">mg</span>';
+$('probs').innerHTML=names.map((n,k)=>'<div class="prob"><div class="probline"><span>'+n+'</span><b>'+ (100*r.probabilities[k]).toFixed(1)+' %</b></div><div class="track"><div class="fill" style="width:'+(100*r.probabilities[k])+'%;background:'+colors[k]+'"></div></div></div>').join('');
+let f=r.features;$('features').innerHTML=[['Fréquence dominante',f.Dominant_Frequency+' Hz'],['Kurtosis',f.Kurtosis.toFixed(2)],['Rapport de fréquence',f.Frequency_Ratio.toFixed(2)]].map(([a,b])=>'<div>'+a+'</div><div class="v">'+b+'</div>').join('');
+let amp=Math.max(.1,...r.wave.map(Math.abs))*1.12;lineChart('wave',r.wave,-amp,amp,'#53d9ed',v=>v.toFixed(1));lineChart('trend',h.map(z=>100*z.probabilities[labels.indexOf(z.prediction)]),0,100,'#53d9ed',v=>v.toFixed(0)+'%');
+}
+async function refresh(){try{let r=await fetch('/api/state',{cache:'no-store'});render(await r.json())}catch(e){$('live').textContent='HORS LIGNE'}}
+window.addEventListener('resize',()=>{if(state)render(state)});refresh();setInterval(refresh,1500);
+</script></body></html>

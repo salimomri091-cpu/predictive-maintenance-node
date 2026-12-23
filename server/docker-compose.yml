@@ -1,11 +1,11 @@
-# Pile de supervision : MQTT -> Telegraf -> InfluxDB -> Grafana
-# Lancement : docker compose up -d   (depuis le dossier server/)
+
+# Supervision : MQTT -> Telegraf -> InfluxDB -> Grafana
 services:
   mosquitto:
     image: eclipse-mosquitto:2
     container_name: pm-mosquitto
     ports:
-      - "1883:1883"
+      - "127.0.0.1:1884:1883"
     volumes:
       - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
       - mosquitto-data:/mosquitto/data
@@ -31,8 +31,8 @@ services:
     image: telegraf:1.30
     container_name: pm-telegraf
     depends_on:
-      - mosquitto
       - influxdb
+      - mosquitto
     environment:
       INFLUX_TOKEN: ${INFLUX_TOKEN}
       INFLUX_ORG: ${INFLUX_ORG}

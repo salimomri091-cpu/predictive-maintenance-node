@@ -54,3 +54,7 @@ dkms.conf
 # debug information files
 *.dwo
 server/.env
+
+.venv-multisensor/
+__pycache__/
+*.log
